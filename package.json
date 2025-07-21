@@ -142,5 +142,16 @@
       "admin/",
       "packages/"
     ]
+  },
+  "dependencies": {
+    "@keyv/mongo": "^3.0.3",
+    "@keyv/redis": "^5.0.0",
+    "file-stream-rotator": "^1.0.0",
+    "ioredis": "^5.6.1",
+    "keyv": "^5.4.0",
+    "mongodb": "^6.17.0",
+    "mongoose": "^8.16.4",
+    "redis": "^5.6.0",
+    "winston-daily-rotate-file": "^5.0.0"
   }
 }

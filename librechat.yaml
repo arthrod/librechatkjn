@@ -1,0 +1,119 @@
+# GTM Brain LibreChat Configuration
+# Configuration for 4 specialized Agency Swarm agents
+
+# Configuration version (required)
+version: 1.2.1
+
+# Cache settings: Set to true to enable caching
+cache: true
+
+# Custom interface configuration
+interface:
+  customWelcome: "Welcome to GTM Brain! Your intelligent market research and workflow automation platform."
+  endpointsMenu: true
+  modelSelect: true
+  parameters: true
+  sidePanel: true
+  presets: true
+  prompts: true
+  bookmarks: true
+  multiConvo: true
+  agents: true
+
+# Registration settings
+registration:
+  socialLogins: ['github', 'google']
+
+# Rate limiting for our custom agents
+rateLimits:
+  fileUploads:
+    ipMax: 50
+    ipWindowInMinutes: 60
+    userMax: 25
+    userWindowInMinutes: 60
+
+# Actions configuration for our agents
+actions:
+  allowedDomains:
+    - "localhost"
+    - "127.0.0.1"
+    - "api.openai.com"
+    - "google.com"
+    - "github.com"
+
+# Definition of our 4 specialized agents as custom endpoints
+endpoints:
+  # Enable agents functionality
+  agents:
+    recursionLimit: 25
+    maxRecursionLimit: 50
+    disableBuilder: false
+    capabilities: ["execute_code", "file_search", "actions", "tools"]
+
+  custom:
+    # Agent 1: Meta-Intelligence Orchestrator
+    - name: 'Meta-Intelligence Orchestrator'
+      apiKey: '${OPENAI_API_KEY}'
+      baseURL: 'http://localhost:8001'
+      models:
+        default: ['meta-orchestrator-v1']
+        fetch: false
+      titleConvo: true
+      titleModel: 'meta-orchestrator-v1'
+      modelDisplayLabel: 'Meta-Intelligence'
+      iconURL: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDJMMTMuMDkgOC4yNkwyMCA5TDEzLjA5IDE1Ljc0TDEyIDIyTDEwLjkxIDE1Ljc0TDQgOUwxMC45MSA4LjI2TDEyIDJaIiBmaWxsPSIjNjM2NkYxIi8+Cjwvc3ZnPgo='
+      description: "Master coordinator that intelligently routes requests to specialized agencies and handles complex multi-step workflows"
+
+    # Agent 2: Agency Swarm Research Agent  
+    - name: 'Agency Swarm Research'
+      apiKey: '${OPENAI_API_KEY}'
+      baseURL: 'http://localhost:8002'
+      models:
+        default: ['deep-research-v1']
+        fetch: false
+      titleConvo: true
+      titleModel: 'deep-research-v1'
+      modelDisplayLabel: 'Research Agent'
+      iconURL: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTE1LjUgMTRIMjBMMTggMTZMMTMgMTFMMTEgMTNMMTMgMTVIMTUuNVYxNFoiIGZpbGw9IiMxMDk5NEYiLz4KPHBhdGggZD0iTTkgMTFMMTEgOUw5IDdINi41VjlIOU0yMSAzSDNDMS45IDMgMSAzLjkgMSA1VjE5QzEgMjAuMSAxLjkgMjEgMyAyMUgyMUMyMi4xIDIxIDIzIDIwLjEgMjMgMTlWNUMyMyAzLjkgMjIuMSAzIDIxIDNaIiBmaWxsPSIjMTA5OTRGIi8+Cjwvc3ZnPgo='
+      description: "Professional research agent with 4-phase methodology: clarify → build → research → analyze. Generates comprehensive reports with citations."
+
+    # Agent 3: Instruction Swarm Agent
+    - name: 'Instruction Swarm'
+      apiKey: '${OPENAI_API_KEY}'
+      baseURL: 'http://localhost:8003'
+      models:
+        default: ['instruction-builder-v1']
+        fetch: false
+      titleConvo: true
+      titleModel: 'instruction-builder-v1'
+      modelDisplayLabel: 'Instruction Builder'
+      iconURL: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTE0IDJIMTZWNEgxNFYyWk0xMCA2SDEyVjhIMTBWNlpNMTQgNkgxNlY4SDE0VjZaTTE4IDZIMjBWOEgxOFY2Wk02IDEwSDhWMTJINlYxMFpNMTAgMTBIMTJWMTJIMTBWMTBaTTE0IDEwSDE2VjEySDE0VjEwWk0xOCAxMEgyMFYxMkgxOFYxMFpNNiAxNEg4VjE2SDZWMTRaTTEwIDE0SDEyVjE2SDEwVjE0Wk0xNCAxNEgxNlYxNkgxNFYxNFpNMTggMTRIMjBWMTZIMThWMTRaTTYgMThIOFYyMEg2VjE4Wk0xMCAxOEgxMlYyMEgxMFYxOFpNMTQgMThIMTZWMjBIMTRWMThaTTE4IDE4SDIwVjIwSDE4VjE4WiIgZmlsbD0iI0Y1OTUxNSIvPgo8L3N2Zz4K'
+      description: "High-quality agent instruction creation with systematic methodology and template-based generation"
+
+    # Agent 4: Dynamic Chain Orchestrator
+    - name: 'Dynamic Chain Orchestrator'
+      apiKey: '${OPENAI_API_KEY}'
+      baseURL: 'http://localhost:8004'
+      models:
+        default: ['chain-orchestrator-v1']
+        fetch: false
+      titleConvo: true
+      titleModel: 'chain-orchestrator-v1'
+      modelDisplayLabel: 'Chain Orchestrator'
+      iconURL: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTQgNkgxMFY4SDRWNlpNMTQgNkgyMFY4SDE0VjZaTTQgMTBIMTBWMTJINFYxMFpNMTQgMTBIMjBWMTJIMTRWMTBaTTQgMTRIMTBWMTZINFYxNFpNMTQgMTRIMjBWMTZIMTRWMTRaTTQgMThIMTBWMjBINFYxOFpNMTQgMThIMjBWMjBIMTRWMThaIiBmaWxsPSIjOEI1Q0Y2Ii8+CjxwYXRoIGQ9Ik0xMSA3TDEzIDlMMTEgMTFWN1pNMTEgMTFMMTMgMTNMMTEgMTVWMTFaTTExIDE1TDEzIDE3TDExIDE5VjE1WiIgZmlsbD0iIzhCNUNGNiIvPgo8L3N2Zz4K'
+      description: "Complex workflow execution with adaptive complexity analysis (2-15+ steps) and cross-functional coordination"
+
+# File configuration for our agents
+fileConfig:
+  endpoints:
+    default:
+      fileLimit: 5
+      fileSizeLimit: 10  # MB
+      totalSizeLimit: 50  # MB
+      supportedMimeTypes:
+        - "text/.*"
+        - "application/pdf"
+        - "application/json"
+        - "image/.*"
+  serverFileSizeLimit: 100  # MB
+  avatarSizeLimit: 2  # MB
